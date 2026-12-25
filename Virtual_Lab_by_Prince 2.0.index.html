@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual Lab by Prince</title>
+<meta name="claude:search" content="A virtual science lab for class 11 and 12 with instructions in English. Pick a class, subject and practical; do titrations, a pendulum, an Ohm’s law circuit or a microscope practical with realistic apparatus.">
+<style>
+:root{
+ color-scheme:dark;--bg:#07111f;--panel:#101e31;--panel2:#14263d;
+ --ink:#edf5ff;--muted:#9fb2c9;--line:#263b56;--acc:#60e1c2;
+ --acc2:#7aa7ff;--on:#061521;--shadow:0 18px 50px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--ink);
+ font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(45,117,163,.25),transparent 38rem),
+ radial-gradient(ellipse at 92% 12%,rgba(42,180,151,.13),transparent 34rem),
+ linear-gradient(160deg,#07111f 0%,#0a1728 55%,#081321 100%);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+ background-image:radial-gradient(rgba(160,190,220,.35) .7px,transparent .7px);
+ background-size:20px 20px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.sitebar{
+ position:sticky;top:0;z-index:5;backdrop-filter:blur(18px);
+ background:rgba(7,17,31,.78);border-bottom:1px solid rgba(133,164,198,.15)
+}
+.sitebar-inner{max-width:1060px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:12px}
+.brandmark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+ color:#061521;font-weight:900;font-size:19px;background:linear-gradient(135deg,#72f0cf,#75a8ff);
+ box-shadow:0 8px 24px rgba(83,205,193,.2)}
+.brandcopy{min-width:0}.brandcopy strong{display:block;font-size:15px;letter-spacing:.2px}
+.brandcopy span{display:block;color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.livepill{margin-left:auto;border:1px solid rgba(96,225,194,.3);color:#9af4dc;
+ background:rgba(42,171,143,.1);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700}
+main{position:relative;max-width:1000px;margin:0 auto;padding:36px 22px 64px;min-height:calc(100vh - 70px)}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.18;letter-spacing:-1.1px;margin:0 0 12px;font-weight:800}
+h1:after{content:"";display:block;width:54px;height:4px;margin-top:16px;border-radius:8px;
+ background:linear-gradient(90deg,var(--acc),var(--acc2))}
+p{color:#c0cee0;margin:12px 0}
+button,input{font:inherit}
+button{
+ padding:12px 16px;border:1px solid var(--line);border-radius:13px;
+ background:linear-gradient(180deg,#182b43,#122238);color:var(--ink);
+ cursor:pointer;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
+ box-shadow:0 5px 16px rgba(0,0,0,.12)
+}
+button:hover:not(:disabled){transform:translateY(-2px);border-color:#5c83aa;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+button:focus-visible,input:focus-visible{outline:3px solid rgba(96,225,194,.55);outline-offset:3px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.go{background:linear-gradient(135deg,#63e5c2,#76aaff);color:#071521;border:0;font-weight:800}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:24px}
+.list button{width:100%;min-height:78px;text-align:left;margin:0;padding:17px 18px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}
+.list button:not(:disabled):after{content:"↗";font-size:18px;color:var(--acc)}
+.list button.go{background:linear-gradient(135deg,rgba(96,225,194,.16),rgba(122,167,255,.14));
+ color:#eafffa;border:1px solid rgba(96,225,194,.45)}
+.list button.go:after{color:var(--acc)}
+input[type=number]{width:min(100%,220px);padding:12px 14px}
+input{border:1px solid #34506e;border-radius:12px;background:#0b192a;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc);padding:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.bench{background:linear-gradient(180deg,#13263b,#0d1b2d 78%,#65452e 78%);
+ border:1px solid #2b4562;border-radius:20px;padding:16px;margin:20px 0;
+ box-shadow:var(--shadow);overflow:hidden}
+svg,canvas{display:block;width:100%;max-height:390px}
+canvas{max-width:320px;margin:16px auto;border-radius:50%;background:#f4ecf4;border:9px solid #d2dce8}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:rgba(13,27,45,.75);border-radius:12px;overflow:hidden}
+td{border:1px solid #2b4562;text-align:center;padding:10px;color:#dce9f7}
+#x{margin-top:22px;padding:22px;border:1px solid rgba(123,157,193,.2);
+ border-radius:22px;background:linear-gradient(145deg,rgba(20,38,61,.92),rgba(12,27,45,.92));box-shadow:var(--shadow)}
+#x>p:first-child{margin-top:0}
+#msg{font-weight:650;color:#9af4dc}
+#ck{background:linear-gradient(135deg,#63e5c2,#76aaff);color:#071521;border:0;font-weight:800}
+a{color:var(--acc)}
+@media(max-width:600px){
+ .sitebar-inner{padding:11px 16px}main{padding:27px 16px 48px}
+ #x{padding:16px;border-radius:17px}.list{grid-template-columns:1fr}
+ .list button{min-height:65px}
+}
+</style></head><body>
+<header class="sitebar">
+ <div class="sitebar-inner">
+  <div class="brandmark" aria-hidden="true">VL</div>
+  <div class="brandcopy"><strong>Virtual Lab by Prince</strong><span>Explore · Experiment · Learn</span></div>
+  <div class="livepill">● INTERACTIVE LAB</div>
+ </div>
+</header>
+<main id="m"></main>
+<script>
+const L={
+'11':{Chemistry:['Acid-base titration (HCl vs NaOH)|t','Basic lab techniques','Melting and boiling point','Purification by crystallisation','pH experiments','Chemical equilibrium','Standard solution of Na2CO3','Salt analysis (anion, cation)','Detection of N, S and Cl'],
+Physics:['Simple pendulum|p','Vernier calipers','Screw gauge','Spherometer','Parallelogram law of vectors','Coefficient of friction','Young’s modulus','Spring constant','Surface tension','Viscosity','Sonometer','Resonance tube','Cooling curve'],
+Biology:['Microscope: onion peel|b','Study of flowering plants','Plant and animal tissues','Mitosis (onion root tip)','Osmosis (potato osmometer)','Plasmolysis','Stomata distribution','Transpiration','Sugar, starch and protein tests','Sugar and albumin in urine']},
+'12':{Chemistry:['KMnO4 titration (Mohr’s salt)|k','Surface chemistry (sols)','Chemical kinetics','Thermochemistry','Electrochemistry (cell EMF)','Chromatography','Functional group tests','Preparation of inorganic compounds','Preparation of organic compounds','Carbohydrate, fat and protein tests','Salt analysis'],
+Physics:['Ohm’s law: wire resistance|o','Meter bridge','Potentiometer','Galvanometer half deflection','AC sonometer','Focal length of concave mirror','Focal length of convex lens','Prism minimum deviation','Refractive index of glass slab','p-n junction curve','Zener diode'],
+Biology:['Pollen germination','Study of soil','Study of water samples','DNA isolation','Pollen tube on stigma','Meiosis slides','Gametogenesis slides','Mendel’s laws','Pedigree chart','Disease-causing organisms']}};
+// Guided practicals: "action>observation@colour; ... ?question~correct~wrong~wrong"
+const G={
+'Basic lab techniques':"Light the Bunsen burner with the air hole closed>A yellow, sooty flame appears@#f6c84c;Open the air hole>The flame turns blue and hotter@#6aa8ff;Read water in a measuring cylinder at eye level>The bottom of the meniscus gives the volume?Which flame is used for heating?~Blue~Yellow~Sooty",
+'Melting and boiling point':"Fill a capillary with naphthalene and tie it to a thermometer>Setup is ready in the water bath;Heat slowly>The solid melts at about 80 °C;Heat water in a boiling tube>It boils at about 100 °C at 1 atm@#cfe6f3?An impurity usually makes the melting point~lower~higher~unchanged",
+'Purification by crystallisation':"Dissolve impure copper sulphate in hot water with a few drops of dilute H₂SO₄>A blue solution forms@#4d9fe0;Filter while hot>Insoluble impurities stay on the paper;Cool slowly without disturbing>Blue crystals separate@#2474c9?Why cool slowly?~To get larger, purer crystals~To evaporate all water~To change the colour",
+'pH experiments':"Add universal indicator to dilute HCl>Red, pH about 1@#d9362f;Test distilled water>Green, pH about 7@#3a9d55;Test dilute NaOH>Violet, pH about 13@#6d3fb0?A solution with pH 3 is~acidic~basic~neutral",
+'Chemical equilibrium':"Mix dilute FeCl₃ and KSCN>A blood-red complex forms@#b5332b;Add more FeCl₃>The red deepens, equilibrium shifts forward@#7d1712;Add solid NH₄Cl>The red fades, Fe³⁺ is removed by chloride@#e09a6a?Adding a reactant shifts equilibrium~forward~backward~nowhere",
+'Standard solution of Na2CO3':"Weigh 1.325 g of anhydrous Na₂CO₃>Mass recorded;Dissolve in a beaker and transfer with washings to a 250 mL flask>No solute is lost@#cfe6f3;Make up to the mark and shake>A 0.05 M solution is ready@#cfe6f3?Molarity of 1.325 g (M = 106) in 250 mL~0.05 M~0.5 M~0.005 M",
+'Salt analysis (anion, cation)':"Add dilute H₂SO₄ to the unknown salt>Brisk effervescence, the gas turns lime water milky: carbonate@#e8eef2;Dissolve a fresh portion in dilute HCl and pass H₂S>No precipitate;Add NH₄Cl, NH₄OH, then (NH₄)₂CO₃>White precipitate: group V cation@#f4f4f4;Do a flame test>Apple-green flame: Ba²⁺@#9bd84a?The salt is~BaCO₃~CaCl₂~CuSO₄",
+'Detection of N, S and Cl':"Fuse the compound with sodium and extract in water>Lassaigne’s extract is ready;Boil with FeSO₄, then acidify with H₂SO₄>Prussian blue: nitrogen present@#14418b;To a fresh portion add sodium nitroprusside>Violet colour: sulphur present@#7a3fa0;Boil with HNO₃, then add AgNO₃>White precipitate soluble in NH₄OH: chlorine present@#f4f4f4?Why fuse with sodium?~To convert covalent elements into ionic compounds~To dry the sample~To add colour",
+'Surface chemistry (sols)':"Add FeCl₃ solution drop by drop to boiling water>A reddish-brown Fe(OH)₃ sol forms@#8a3b1c;Shine a light beam through it>The path is visible: Tyndall effect;Add an electrolyte>The sol coagulates@#6b2a12?The Tyndall effect is due to~scattering of light~absorption of heat~electrolysis",
+'Chemical kinetics':"Mix 0.1 M sodium thiosulphate with HCl over a cross mark at 30 °C>The cross disappears in 40 s@#e9e4a8;Halve the thiosulphate concentration>It now takes about 80 s@#f1eec8;Repeat the first run at 40 °C>It takes about 20 s@#d8d070?Raising the temperature makes the reaction~faster~slower~stop",
+'Thermochemistry':"Take 50 mL of 1 M HCl in a calorimeter at 25.0 °C>Initial temperature noted;Add 50 mL of 1 M NaOH and stir>Temperature rises to about 31.7 °C@#f6b26b;Calculate q = mcΔT with 100 g and 4.18>q is about 2.8 kJ for 0.05 mol?Enthalpy of neutralisation is about~-57 kJ per mol~+57 kJ per mol~-5.7 kJ per mol",
+'Electrochemistry (cell EMF)':"Dip Zn in 1 M ZnSO₄ and Cu in 1 M CuSO₄>Two half cells are ready@#4d9fe0;Join them with a KCl salt bridge>The circuit is complete;Connect a voltmeter>It reads about 1.10 V?The anode in this cell is~zinc~copper~the salt bridge",
+'Chromatography':"Put an ink spot on a pencil line on filter paper>Spot applied@#333a80;Dip the paper in water below the spot>The solvent rises and colours separate@#7c6bd6;Measure distances>Dye moved 3 cm, solvent moved 6 cm?The Rf value is~0.5~2~3",
+'Functional group tests':"Add NaHCO₃ to sample A>Effervescence: carboxylic acid@#e8eef2;Warm sample B with Tollens’ reagent>A silver mirror: aldehyde@#c9ced6;Add ceric ammonium nitrate to sample C>Red colour: alcohol@#b83227?Which gives a silver mirror?~Aldehyde~Ketone~Alcohol",
+'Preparation of inorganic compounds':"Dissolve FeSO₄ and (NH₄)₂SO₄ in equimolar amounts in warm acidified water>A pale green solution forms@#b9dcb4;Concentrate to the crystallisation point>Saturated solution@#9fcf9a;Cool slowly>Pale green Mohr’s salt crystals form@#7fbd85?Why add dilute H₂SO₄?~To prevent hydrolysis of Fe²⁺~To oxidise Fe²⁺~To colour the crystals",
+'Preparation of organic compounds':"Mix aniline, acetic anhydride and glacial acetic acid>Acetylation starts@#d8b27a;Warm, then pour into ice water>A white solid appears@#f4f4f4;Filter and recrystallise from hot water>Pure acetanilide crystals?The product is~acetanilide~phenol~benzoic acid",
+'Carbohydrate, fat and protein tests':"Add Molisch reagent and conc. H₂SO₄ to glucose>A violet ring: carbohydrate@#7a3fa0;Shake oil with Sudan III>The oil layer turns red@#c8372d;Add NaOH and dilute CuSO₄ to egg albumin>Violet colour: protein@#8c5bb5?The biuret test detects~proteins~fats~sugars",
+'Salt analysis':"Warm the salt with NaOH>A pungent gas turns red litmus blue: NH₄⁺;Acidify the salt solution with HNO₃ and add AgNO₃>A curdy white precipitate@#f4f4f4;Add excess NH₄OH>The precipitate dissolves: Cl⁻?The salt is~NH₄Cl~NaBr~(NH₄)₂SO₄",
+'Study of flowering plants':"Observe a mustard flower>4 sepals and 4 petals@#f2d53c;Remove the outer whorls>6 stamens, 4 long and 2 short;Cut the ovary>Two carpels with a false septum?The family of mustard is~Brassicaceae~Fabaceae~Solanaceae",
+'Plant and animal tissues':"View parenchyma>Thin-walled living cells with spaces@#b7d99a;View sclerenchyma>Thick lignified walls, dead cells@#c98a5a;View striated muscle>Long fibres with bands and many nuclei@#e59aa8?Which tissue has lignified walls?~Sclerenchyma~Parenchyma~Muscle",
+'Mitosis (onion root tip)':"Fix a root tip and treat with HCl>Cells are softened;Stain with acetocarmine and squash>Chromosomes turn red@#b7375a;Scan the slide>Prophase, metaphase, anaphase and telophase are seen?Chromosomes line up at the equator in~metaphase~anaphase~prophase",
+'Osmosis (potato osmometer)':"Hollow a peeled potato and pour in sugar solution>Level marked@#e8d9a0;Stand it in a dish of water>Wait 30 minutes@#cfe6f3;Check the level>It has risen as water entered?Water moves through the membrane from~dilute to concentrated solution~concentrated to dilute solution~neither side",
+'Plasmolysis':"Mount a Rhoeo leaf peel in water>Purple cytoplasm fills the cells@#8a4a9e;Add strong salt solution>The protoplast shrinks from the wall@#c9a0d4;Add water again>The cells recover?Plasmolysis occurs in a solution that is~hypertonic~hypotonic~isotonic",
+'Stomata distribution':"Take an upper epidermal peel of a dicot leaf>About 4 stomata in the field@#b7d99a;Take a lower peel>About 18 stomata in the field@#9ccb7c;Compare guard cells>They are kidney shaped?In most dicot leaves stomata are more on the~lower surface~upper surface~midrib only",
+'Transpiration':"Fix dry cobalt chloride paper on both leaf surfaces>The paper is blue@#3f6fd1;Cover with slides and wait>The lower paper turns pink first@#f09ac0;Compare the upper paper>It changes more slowly?Dry cobalt chloride paper is~blue~pink~green",
+'Sugar, starch and protein tests':"Heat glucose with Benedict’s solution>Brick-red precipitate@#b5482a;Add iodine to starch>Blue-black colour@#1d2350;Add biuret reagent to protein>Violet colour@#8c5bb5?Iodine tests for~starch~glucose~protein",
+'Sugar and albumin in urine':"Heat a simulated sample with Benedict’s solution>Orange precipitate: sugar present@#d9822b;Heat the top of another portion>A white coagulum: albumin present@#f4f4f4;Add dilute acetic acid>The turbidity remains?Sugar in urine may indicate~diabetes mellitus~anaemia~malaria",
+'Pollen germination':"Put 10% sucrose with boric acid on a slide>Medium ready@#e8eef2;Dust fresh pollen on it>Grains are spread@#f2d53c;Observe after 30 minutes>Pollen tubes emerge?The pollen tube carries~male gametes~ovules~food to leaves",
+'Study of soil':"Shake soil with water in a cylinder>Muddy suspension@#8a6a45;Let it settle>Gravel, sand, silt and clay form layers@#a98a5e;Test the filtrate with pH paper>pH about 7@#3a9d55?Which soil holds the most water?~Clayey~Sandy~Gravel",
+'Study of water samples':"Compare pond and tap water>Pond water is turbid@#8fa66b;Test pH>Tap 7.0, pond 8.2;View a drop of pond water>Paramecium and algae are seen?High turbidity reduces~light penetration~water volume~gravity",
+'DNA isolation':"Crush banana with salt and detergent>Cells and membranes break@#f1e3a0;Filter>A clear extract@#e8dc9a;Pour chilled ethanol down the side>White DNA threads appear@#f4f4f4?Chilled ethanol is used to~precipitate DNA~digest DNA~stain DNA",
+'Pollen tube on stigma':"Take a pollinated stigma>Sample ready;Stain with cotton blue and press gently>Tissues are spread@#3f6fd1;Observe>Tubes grow down the style?Pollen tubes grow towards the~ovule~anther~petal",
+'Meiosis slides':"View prophase I>Homologous chromosomes pair and cross over@#b7375a;View anaphase I>Homologues move apart;View telophase II>Four haploid nuclei form?Crossing over occurs in~prophase I~anaphase II~telophase I",
+'Gametogenesis slides':"View a testis section>Seminiferous tubules with stages of sperm formation@#d98ca0;View an ovary section>Follicles at different stages@#e5a8b4;Identify a Graafian follicle>A large fluid-filled antrum?Sperms are formed in the~seminiferous tubules~epididymis~ovary",
+'Mendel’s laws':"Cross pure tall (TT) with dwarf (tt)>All F1 plants are tall (Tt)@#3a9d55;Self the F1>TT, Tt, Tt, tt@#9ccb7c;Count the F2>3 tall to 1 dwarf?The F2 genotype ratio is~1:2:1~3:1~9:3:3:1",
+'Pedigree chart':"Draw squares for males and circles for females>Symbols set;Shade affected members>Unaffected parents have an affected daughter;Trace the trait>Both parents must be carriers?The trait is~autosomal recessive~autosomal dominant~Y-linked",
+'Disease-causing organisms':"View Plasmodium in a blood smear>Ring stage inside red cells@#c85a6a;View Entamoeba histolytica>Cyst with up to four nuclei;View Ascaris>A long roundworm?Malaria is caused by~Plasmodium~Ascaris~Entamoeba"};
+// Measurement practicals: [slider name,min,max,step,reading(x,k),[kmin,kmax,kstep],question,answer(k),tolerance]
+const S=Math.sin,A=Math.asin,D=Math.PI/180,f2=v=>v.toFixed(2);
+const mir=['Object distance u (cm)',20,60,1,(u,k)=>`Image distance = ${f2(u*k/(u-k))} cm`,[10,18,.5],'Focal length magnitude (cm)',k=>k,.3];
+const F={
+'Vernier calipers':[0,0,0,0,(x,k)=>`Main scale: ${(Math.floor(k*10+1e-6)/10).toFixed(1)} cm, vernier division: ${Math.round(k*100)%10}, least count: 0.01 cm`,[1,4,.01],'Diameter (cm)',k=>k,.005],
+'Screw gauge':[0,0,0,0,(x,k)=>{const p=Math.floor(k*2+1e-6)/2;return `Pitch scale: ${p} mm, circular division: ${Math.round((k-p)*100)}, least count: 0.01 mm`},[1,8,.01],'Diameter (mm)',k=>k,.005],
+'Spherometer':[0,0,0,0,(x,k)=>`Distance between legs l = 40 mm, height h = ${f2(k)} mm`,[1,3,.1],'R = l²/6h + h/2 (mm)',k=>1600/(6*k)+k/2,1],
+'Parallelogram law of vectors':[0,0,0,0,(x,k)=>`P = ${k} N, Q = 4 N, angle between them = 60°`,[2,8,1],'Resultant R (N)',k=>Math.sqrt(k*k+16+4*k),.1],
+'Coefficient of friction':['Normal reaction (N)',1,10,1,(n,k)=>`Limiting friction = ${f2(k*n)} N`,[.2,.6,.05],'Coefficient μ',k=>k,.02],
+'Young’s modulus':['Load (kg), wire L = 2 m, radius 0.25 mm, g = 9.8',1,10,1,(w,k)=>`Extension = ${(.998*w/k).toFixed(3)} mm`,[.7,2,.1],'Y in units of 10¹¹ Pa',k=>k,.03],
+'Spring constant':['Mass (g), g = 9.8',100,500,100,(w,k)=>`Extension = ${f2(w*.98/k)} cm`,[20,60,5],'k (N/m)',k=>k,1],
+'Surface tension':['Capillary radius r (mm)',.2,1,.1,(r,k)=>`Water rise h = ${f2(200*k/(9.8*r))} cm (ρ = 1000, angle 0°)`,[.06,.075,.001],'T = hρgr/2 (N/m)',k=>k,.002],
+'Viscosity':['Ball radius (mm), ρ ball 7800, liquid 1260',1,3,.5,(r,k)=>`Terminal velocity = ${f2(1.424*r*r/k)} cm/s`,[.8,1.5,.1],'η (Pa s), g = 9.8',k=>k,.05],
+'Sonometer':['Tension (N), μ = 0.001 kg/m',10,50,5,(t,k)=>`Resonating length = ${f2(Math.sqrt(t*1000)*50/k)} cm`,[200,400,10],'Fork frequency (Hz)',k=>k,3],
+'Resonance tube':[0,0,0,0,(x,k)=>`Fork 512 Hz: l₁ = ${f2(k/20.48-1)} cm, l₂ = ${f2(3*k/20.48-1)} cm`,[330,350,1],'Speed of sound (m/s)',k=>k,1],
+'Cooling curve':['Time (min)',0,20,1,(t,k)=>`Water temperature = ${(k+(80-k)*Math.exp(-.15*t)).toFixed(1)} °C`,[20,35,1],'Average cooling rate from 0 to 5 min (°C/min)',k=>(80-k)*(1-Math.exp(-.75))/5,.2],
+'Meter bridge':[0,0,0,0,(x,k)=>`Known S = 10 Ω, balance length from the unknown R end = ${f2(100*k/(k+10))} cm`,[2,20,1],'Unknown R (Ω)',k=>k,.2],
+'Potentiometer':[0,0,0,0,(x,k)=>`Cell E₁ = 1.50 V balances at 450 cm. Cell E₂ balances at ${f2(300*k)} cm`,[1,1.4,.02],'E₂ (V)',k=>k,.01],
+'Galvanometer half deflection':[0,0,0,0,(x,k)=>`Series R = 5000 Ω, half deflection shunt S = ${f2(5000*k/(5000+k))} Ω`,[50,150,5],'G = RS/(R−S) (Ω)',k=>k,1],
+'AC sonometer':['Tension (N), μ = 0.001 kg/m, magnet at centre',5,20,1,(t,k)=>`Resonating length = ${f2(Math.sqrt(t*1000)*50/k)} cm`,[48,52,.5],'AC frequency (Hz)',k=>k,.3],
+'Focal length of concave mirror':mir,
+'Focal length of convex lens':mir,
+'Prism minimum deviation':['Angle of incidence (°), prism angle 60°',40,65,1,(i,k)=>`Deviation = ${f2(i+A(k*S(60*D-A(S(i*D)/k)))/D-60)}°`,[1.48,1.6,.01],'Refractive index from minimum deviation',k=>k,.01],
+'Refractive index of glass slab':['Angle of incidence (°)',20,60,5,(i,k)=>`Angle of refraction = ${f2(A(S(i*D)/k)/D)}°`,[1.45,1.6,.01],'Refractive index n',k=>k,.02],
+'p-n junction curve':['Forward voltage (V)',0,1,.02,(v,k)=>`Current = ${(v>k?(v-k)*80:0).toFixed(1)} mA`,[.6,.7,.02],'Knee voltage (V)',k=>k,.02],
+'Zener diode':['Reverse voltage (V)',0,12,.1,(v,k)=>`Reverse current = ${(v>k?(v-k)*20:0).toFixed(1)} mA`,[5,9,.5],'Breakdown voltage (V)',k=>k,.1]};
+function guided(x,d){
+const i=d.lastIndexOf('?'),steps=d.slice(0,i).split(';'),[q,...o]=d.slice(i+1).split('~');let n=0;
+x.innerHTML=`<div class="bench"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="3"><path id="liq" d="M96 80V140a24 24 0 0 0 48 0V80Z" fill="#cfe6f3" stroke="none"/><path d="M92 20V140a28 28 0 0 0 56 0V20M84 20H156"/></svg></div><p id="ob" role="status"></p><ol id="log"></ol><button class="go" id="nx"></button><div id="qz" hidden><p>${q}</p><div class="row" id="op"></div><p id="msg" role="status"></p></div>`;
+const label=()=>$('nx').textContent=steps[n].split('>')[0];label();
+$('nx').onclick=()=>{const [a,r]=steps[n].split('>'),[t,col]=r.split('@');if(col)$('liq').setAttribute('fill',col);$('ob').textContent='Observation: '+t;$('log').insertAdjacentHTML('beforeend',`<li>${a}: ${t}</li>`);if(++n<steps.length)label();else{$('nx').hidden=true;$('qz').hidden=false}};
+o.map((t,j)=>[Math.random(),t,j]).sort((a,b)=>a[0]-b[0]).forEach(([,t,j])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>$('msg').textContent=j?'Not correct, try again.':'Correct!';$('op').append(b)});
+}
+function measure(x,[name,a,b,st,read,[lo,hi,ks],q,ans,tol]){
+const k=+(lo+ks*Math.floor(Math.random()*(Math.round((hi-lo)/ks)+1))).toFixed(3);
+x.innerHTML=(name?`<p>${name}: <b id="xv"></b></p><input type="range" id="r" min="${a}" max="${b}" step="${st}" value="${a}" aria-label="${name}">`:'')+`<p id="rd"></p>`+(name?`<button id="rec">Record reading</button><table id="tb"><tr><td>Setting</td><td>Reading</td></tr></table>`:'')+ask(q+':');
+check(ans(k),tol);
+const up=()=>{const v=name?+$('r').value:0;if(name)$('xv').textContent=v;$('rd').textContent=read(v,k)};up();
+if(name){$('r').oninput=up;$('rec').onclick=()=>$('tb').insertRow().innerHTML=`<td>${$('r').value}</td><td>${$('rd').textContent}</td>`}
+}
+const $=i=>document.getElementById(i),m=$('m');let timer;
+const btn=(t,h,c='')=>`<button class="${c}" onclick="location.hash='${h}'">${t}</button>`;
+const ask=(label)=>`<p>${label}</p><div class="row"><input type="number" id="a" step="any"><button class="go" id="ck">Check answer</button></div><p id="msg" role="status"></p>`;
+function check(v,tol){$('ck').onclick=()=>$('msg').textContent=$('a').value!==''&&Math.abs($('a').value-v)<=tol?'Correct!':'Not correct yet, calculate again.';}
+function show(){
+clearInterval(timer);
+const [c,s,n]=location.hash.slice(1).split('-');
+if(!L[c]){m.innerHTML='<h1>Virtual Lab by Prince</h1><p>Choose your class.</p><div class="list">'+btn('Class 11','11')+btn('Class 12','12')+'</div>';return}
+if(!L[c][s]){m.innerHTML=btn('Back','')+`<h1>Class ${c}: choose a subject</h1><div class="list">`+Object.keys(L[c]).map(k=>btn(k,c+'-'+k)).join('')+'</div>';return}
+if(!L[c][s][n]){m.innerHTML=btn('Back',c)+`<h1>${s}: choose a practical</h1><div class="list">`+L[c][s].map((p,i)=>{const [t,k]=p.split('|');return btn(t,c+'-'+s+'-'+i,k?'go':'')}).join('')+'</div>';return}
+const [t,k]=L[c][s][n].split('|');
+m.innerHTML=btn('Back',c+'-'+s)+`<h1>${t}</h1><div id="x"></div>`;
+if(P[k])P[k]($('x'));else if(G[t])guided($('x'),G[t]);else if(F[t])measure($('x'),F[t]);
+}
+function titr(x,o){
+x.innerHTML=`<p>${o.info}</p><div class="bench"><svg viewBox="0 0 240 340" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M40 320V15M15 320H150M40 70H112" stroke-width="5"/>
+<rect id="bl" x="112" width="16" fill="${o.bur}" stroke="none"/><path d="M111 15V190L117 204V222H123V204L129 190V15"/>
+<path d="M129 30h-6M129 70h-6M129 110h-6M129 150h-6"/><path id="tap" d="M105 206H135" stroke-width="6"/>
+<circle id="drop" cx="120" cy="228" r="4" fill="${o.bur}" stroke="none" opacity="0"/>
+<path id="fl" d="M95 285H145L160 312H80Z" fill="${o.c0}" stroke="none"/>
+<path d="M107 232V260L75 315Q72 320 80 320H160Q168 320 165 315L133 260V232"/></svg></div>
+<p>Released from burette: <b id="vol">0.0</b> mL</p><div class="row"><button class="go" id="hold">Hold to open tap</button><button id="one">1 drop</button><button id="new">New sample</button></div>`+ask(o.q);
+let V,M;
+const draw=()=>{const e=o.end(M);$('vol').textContent=V.toFixed(1);$('bl').setAttribute('y',20+V*3.4);$('bl').setAttribute('height',184-V*3.4);
+$('fl').setAttribute('fill',V>e+.6?o.over:V>=e-.001?o.pink:o.c0)};
+const add=d=>{if(V>=50)return;V=Math.min(50,Math.round((V+d)*10)/10);draw();$('drop').animate([{opacity:1,transform:'none'},{opacity:1,transform:'translateY(60px)'}],250)};
+const fresh=()=>{M=(80+Math.floor(Math.random()*40))/1000;V=0;draw();check(M,.0015);$('msg').textContent='';$('a').value=''};
+const stop=()=>clearInterval(timer);
+$('hold').onpointerdown=()=>{stop();add(.5);timer=setInterval(()=>add(.5),200)};
+['pointerup','pointerleave','pointercancel'].forEach(e=>$('hold').addEventListener(e,stop));
+$('one').onclick=()=>add(.1);$('new').onclick=fresh;fresh();
+}
+const P={
+t:x=>titr(x,{info:'Flask: 20 mL HCl + phenolphthalein. Burette: 0.1 M NaOH. Stop as soon as a faint pink colour appears.',bur:'#9ccbe8',c0:'#cfe6f3',pink:'#f7a8c8',over:'#d6246e',end:M=>M*200,q:'Molarity of HCl (M₁V₁ = M₂V₂):'}),
+k:x=>titr(x,{info:'Flask: 20 mL Mohr’s salt + dilute H₂SO₄. Burette: 0.02 M KMnO₄. The first faint pink colour is the endpoint.',bur:'#7a1f86',c0:'#dcefe4',pink:'#eeb4e0',over:'#8e2493',end:M=>M*200,q:'Molarity of Mohr’s salt (M×20 = 5×0.02×V):'}),
+p:x=>{x.innerHTML=`<div class="bench"><svg viewBox="0 0 240 260" stroke="currentColor"><path d="M60 15H180" stroke-width="8"/><g id="g" style="transform-origin:120px 18px"><path id="str" stroke-width="2"/><circle id="bob" cx="120" r="16" fill="#b8892e"/></g></svg></div>
+<p>Length: <b id="lv"></b> cm</p><input type="range" id="len" min="40" max="120" value="100" aria-label="Length"><div class="row"><button class="go" id="st">Run 10 oscillations</button></div><p id="w">Stopwatch: 0.0 s</p>`+ask('Value of g in m/s² (g = 4π²L/T²):');
+check(9.8,.2);
+const set=()=>{const l=+$('len').value;$('lv').textContent=l;$('str').setAttribute('d','M120 18V'+(60+l*1.5));$('bob').setAttribute('cy',60+l*1.5)};
+$('len').oninput=()=>{clearInterval(timer);set();$('w').textContent='Stopwatch: 0.0 s'};set();
+$('st').onclick=()=>{clearInterval(timer);const T=2*Math.PI*Math.sqrt($('len').value/980),s=Date.now();timer=setInterval(()=>{const e=Math.min((Date.now()-s)/1000,10*T);$('g').style.transform=`rotate(${18*Math.cos(2*Math.PI*e/T)}deg)`;$('w').textContent='Stopwatch: '+e.toFixed(1)+' s';if(e>=10*T)clearInterval(timer)},30)}},
+o:x=>{const R=4+Math.floor(Math.random()*9);x.innerHTML=`<div class="bench"><svg viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 140V50H90M150 50H210V140H165M75 140H30"/><path d="M90 50l5-10 10 20 10-20 10 20 10-20 10 20 5-10" stroke="#c9772b"/><rect x="75" y="122" width="90" height="40" rx="5" fill="#333"/><text x="120" y="148" id="vv" fill="#7f7" stroke="none" text-anchor="middle"></text><circle cx="210" cy="95" r="28" fill="#fff"/><path id="nd" d="M210 108V75" stroke="#c22" style="transform-origin:210px 108px"/><text x="205" y="120" fill="#000" stroke="none" font-size="11">A</text></svg></div>
+<input type="range" id="v" min="1" max="12" value="1" aria-label="Voltage"><p id="ii"></p><button id="rec">Record reading</button><table id="tb"><tr><td>V</td><td>I (A)</td></tr></table>`+ask('Resistance of the wire (Ω):');
+check(R,.3);
+const up=()=>{const v=+$('v').value,i=v/R;$('vv').textContent=v+' V';$('ii').textContent='Ammeter: '+i.toFixed(2)+' A';$('nd').style.transform=`rotate(${-60+i*40}deg)`};
+$('v').oninput=up;up();$('rec').onclick=()=>$('tb').insertRow().innerHTML=`<td>${$('v').value}</td><td>${($('v').value/R).toFixed(2)}</td>`},
+b:x=>{x.innerHTML=`<p>Adjust the focus until the cells look sharp.</p><canvas id="cv" width="320" height="320"></canvas><input type="range" id="f" min="0" max="100" value="5" aria-label="Focus"><p>What is absent in an onion bulb cell?</p><div class="row"><button data-q="0">Cell wall</button><button data-q="1">Chloroplast</button><button data-q="0">Nucleus</button></div><p id="msg" role="status"></p>`;
+const g=$('cv').getContext('2d'),d=()=>{g.clearRect(0,0,320,320);g.filter=`blur(${Math.abs($('f').value-70)/8}px)`;g.strokeStyle='#7a3b7a';g.fillStyle='#4a1f5e';g.lineWidth=3;for(let y=0;y<8;y++)for(let i=-1;i<4;i++){const px=i*100+(y%2)*50,py=y*42;g.strokeRect(px,py,100,42);g.beginPath();g.arc(px+30+(i+y+5)%3*18,py+21,6,0,7);g.fill()}};
+$('f').oninput=d;d();x.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>$('msg').textContent=b.dataset.q==='1'?'Correct!':'Wrong, onion cells do have this.')}
+};
+onhashchange=()=>{show();scrollTo(0,0)};show();
+</script></body></html>
